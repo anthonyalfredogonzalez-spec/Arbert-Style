@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arbel Style Barbería</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d0d0d;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+header {
+    background: black;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid gold;
+}
+
+header h1 {
+    color: gold;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+    animation: fadeIn 2s ease;
+}
+
+.hero h2 {
+    font-size: 40px;
+    color: gold;
+}
+
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 20px;
+    background: gold;
+    color: black;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+}
+
+.section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid gold;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+form input, form select {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+footer {
+    background: black;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid gold;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Arbel Style</h1>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#citas">Citas</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+    <h2>Estilo, Elegancia y Precisión</h2>
+    <p>Tu barbería premium</p>
+
+    <a class="btn" href="https://wa.me/18498027728">Reservar por WhatsApp</a>
+    <a class="btn" href="https://instagram.com/ALBERT_STYLE19">Ver Instagram</a>
+</section>
+
+<section class="section" id="servicios">
+    <h2>Servicios</h2>
+    <div class="services">
+        <div class="card"><h3>Corte</h3></div>
+        <div class="card"><h3>Corte + Barba</h3></div>
+        <div class="card"><h3>Cejas</h3></div>
+        <div class="card"><h3>Diseños</h3></div>
+        <div class="card"><h3>Afeitado</h3></div>
+    </div>
+</section>
+
+<section class="section" id="galeria">
+    <h2>Galería</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1622287162716-1c2f1c7c9c7c">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70">
+    </div>
+</section>
+
+<section class="section" id="citas">
+    <h2>Reservar Cita</h2>
+
+    <form onsubmit="enviarWhatsApp(event)">
+        <input type="text" id="nombre" placeholder="Tu nombre" required><br>
+        <input type="date" id="fecha" required><br>
+        <input type="time" id="hora" required><br>
+
+        <select id="servicio">
+            <option>Corte</option>
+            <option>Corte + Barba</option>
+            <option>Cejas</option>
+        </select><br>
+
+        <button class="btn" type="submit">Reservar</button>
+    </form>
+</section>
+
+<section class="section" id="contacto">
+    <h2>Contacto</h2>
+    <p>WhatsApp: +1 (849) 802-7728</p>
+    <p>Instagram: @ALBERT_STYLE19</p>
+</section>
+
+<footer>
+    <p>© 2026 Arbel Style</p>
+</footer>
+
+<script>
+function enviarWhatsApp(e) {
+    e.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let fecha = document.getElementById("fecha").value;
+    let hora = document.getElementById("hora").value;
+    let servicio = document.getElementById("servicio").value;
+
+    let mensaje = `Hola, soy ${nombre}. Quiero agendar una cita para ${servicio} el día ${fecha} a las ${hora}`;
+    
+    let url = "https://wa.me/18498027728?text=" + encodeURIComponent(mensaje);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
